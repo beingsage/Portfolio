@@ -1,273 +1,206 @@
-import {
-  mobile,
-  backend,
-  creator,
-  web,
-  javascript,
-  typescript,
-  html,
-  css,
-  reactjs,
-  redux,
-  tailwind,
-  nodejs,
-  mongodb,
-  git,
-  figma,
-  docker,
-  meta,
-  starbucks,
-  tesla,
-  shopify,
-  carrent,
-  jobit,
-  tripguide,
-  threejs,
-  logocolor,
-  Instagram, 
-  fullstack,
-  sdlc,
-  reccomendations,
-  cyrptomania,
-  cloudanamoly,
-  oneai
-} from "../assets";
-
 export const navLinks = [
-  {
-    id: "about",
-    title: "About",
-  },
-  {
-    id: "work",
-    title: "Work",
-  },
-  {
-    id: "contact",
-    title: "Contact",
-  },
+  { id: "about", title: "Profile" },
+  { id: "projects", title: "Projects" },
+  { id: "research", title: "Research" },
+  { id: "experience", title: "Experience" },
+  { id: "skills", title: "Skills" },
+  { id: "credentials", title: "Credentials" },
+  { id: "education", title: "Education" },
+  { id: "highlights", title: "Highlights" },
+  { id: "contact", title: "Contact" },
 ];
 
-const services = [
+export const projects = [
   {
-    title: "Frontend Developer",
-    icon: web,
-  },
-  {
-    title: "Backend Developer",
-    icon: mobile,
-  },
-  {
-    title: "AWS Developer",
-    icon: backend,
-  },
-  {
-    title: "Content Creator",
-    icon: creator,
-  },
-];
-
-const technologies = [
-  {
-    name: "HTML 5",
-    icon: html,
-  },
-  {
-    name: "CSS 3",
-    icon: css,
-  },
-  {
-    name: "JavaScript",
-    icon: javascript,
-  },
-  {
-    name: "TypeScript",
-    icon: typescript,
-  },
-  {
-    name: "React JS",
-    icon: reactjs,
-  },
-  {
-    name: "Redux Toolkit",
-    icon: redux,
-  },
-  {
-    name: "Tailwind CSS",
-    icon: tailwind,
-  },
-  {
-    name: "Node JS",
-    icon: nodejs,
-  },
-  {
-    name: "MongoDB",
-    icon: mongodb,
-  },
-  {
-    name: "Three JS",
-    icon: threejs,
-  },
-  {
-    name: "git",
-    icon: git,
-  },
-  {
-    name: "figma",
-    icon: figma,
-  },
-  
-];
-
-const experiences = [
-  {
-    title: "IT Intern",
-    company_name: "Startup World",
-    icon: logocolor,
-    iconBg: "#383E56",
-    date: "August 2024 - October 2024",
-    points: [
-      "Guided both offline and online teams in implementing the CJN Project.",
-      "Developed static sites for marketing purposes and a database system for attendance management.",
-      "Fixed UI bugs in deployed websites to ensure smooth functionality and a better user experience.",
-      "Collaborated with cross-functional teams to deliver effective solutions and project outcomes.",
-    ],
-  },
-  {
-    title: "Full Stack Developer",
-    company_name: "NullClass EDTech.",
-    icon: tesla,
-    iconBg: "#E6DEDD",
-    date: "March 2024 - July 2024",
-    points: [
-      "Developed and maintained web applications using React.js and other related technologies",
-      "Collaborated with cross-functional teams, including designers, product managers, and other developers, to create high-quality products.",
-      "Implemented microservices such as internationalization, payment integration, and accessibility in a Twitter clone application developed during the training period.",
-      "Participating in code reviews and providing constructive feedback to other developers.",
-    ],
-  },
-  {
-    title: "Instagram Influencer(14k)",
-    company_name: "Self- Employed ",
-    icon: Instagram,
-    iconBg: "#E6DEDD",
-    date: "Jan 2024 - Current",
-    points: [
-      "@bitsage_ suggests a tech-focused or insightful content theme, potentially around technology, coding, or digital topics.",
-      "Likely involves tech-related posts, possibly sharing knowledge, tips, or resources in areas such as software development, AI, or tech trends.",
-      "Might target tech enthusiasts, coders, or developers interested in staying updated with the latest trends or learning new skills.",
-      "Could use a clean, minimalistic visual aesthetic, emphasizing clarity and practicality, fitting well with a professional or tech-savvy audience.",
-    ],
-  }
-];
-
-const testimonials = [
-  {
-  name: "Full Stack Developer",
-  description:
-    "Successfully completed an 8-week Full Stack Developer Bootcamp, mastering both frontend and backend technologies, provided by GeeksforGeeks.",
-  tags: [
-    {
-      name: "Geeks For Geeks",
-      color: "blue-text-gradient",
-    }
-    
-  ],
-  image: fullstack,
-  source_code_link: "https://drive.google.com/file/d/14G7rEmJe28CVDjF3ze95fMx1EWk2zj7W/view?usp=drive_link",
-},
-{
-  name: "Building Recommendation System",
-  description:
-    "Successfully completed a course on Building Recommendation Systems, gaining skills in algorithms and techniques for personalized recommendations.",
-  tags: [
-    {
-      name: "Great learning",
-      color: "blue-text-gradient",
-    }
-  ],
-  image: reccomendations,
-  source_code_link: "https://drive.google.com/file/d/1y7r-SDWBvGKbAjvZh1DlGdrQGGPSn-np/view?usp=drive_link",
-},
-{
-  name: "Software Developement Life Cycle",
-  description:
-    "Successfully completed a course on Software Development Life Cycle (SDLC), mastering key phases from planning to deployments.",
-  tags: [
-    {
-      name: "Great Learning",
-      color: "blue-text-gradient",
-    }
-  ],
-  image: sdlc,
-  source_code_link: "https://drive.google.com/file/d/1Z_EjkGbQu_b9sRXWwM9CBl-sptdmZ3zz/view?usp=drive_link",
-},
-];
-
-const projects = [
-  {
-    name: "Crypto Mania",
+    name: "OneAI",
+    subtitle: "Self-healing multi-cloud data and AI platform operated by agents",
+    date: "Nov 2026 — Present",
+    status: "In progress",
     description:
-      "A UI Dashboard for Crypto Enthusiasts where they can see accurate Real-Time Data of highly fluctuating market.",
-    tags: [
-      {
-        name: "Chart.JS",
-        color: "blue-text-gradient",
-      },
-      {
-        name: "ShadCN",
-        color: "green-text-gradient",
-      },
-      {
-        name: "Tanstack Table",
-        color: "pink-text-gradient",
-      },
-    ],
-    image: cyrptomania,
-    source_code_link: "https://github.com/beingsage/Crypto_Mania",
+      "Building an agentic remediation platform with LangGraph and MCP across AWS, GCP, and Azure. It orchestrates failure detection, diagnosis, and automated remediation workflows.",
+    tags: ["LangGraph", "MCP", "AWS", "GCP", "Azure"],
+    visual: "cloud",
   },
   {
-    name: "One AI",
+    name: "Kendra",
+    subtitle: "World-model agent with spiking episodic memory",
+    date: "Sep 2026 — Nov 2026",
     description:
-      "AI Infused Platform where user can visualize the project idea, file structure, and tech stack just by giving a single prompt.",
-    tags: [
-      {
-        name: "Supabase",
-        color: "blue-text-gradient",
-      },
-      {
-        name: "Formik",
-        color: "green-text-gradient",
-      },
-      {
-        name: "Bootstrap",
-        color: "pink-text-gradient",
-      },
-    ],
-    image: oneai,
-    source_code_link: "https://github.com/beingsage/one_ai",
+      "Built a FastAPI and MCP memory service for SQL, graph, and text events. It answers multi-hop questions with replay-driven inference and is being evaluated against vector RAG and GraphRAG.",
+    tags: ["FastAPI", "MCP", "NeuroRAG"],
+    visual: "memory",
   },
   {
-    name: "Cloud Anamoly Detection",
+    name: "Codex",
+    subtitle: "AI-powered practice platform for real-world engineering problems",
+    date: "Aug 2023 — Apr 2024",
     description:
-      " A Monitoring Platform where user can keep a track of their cloud Infrastrucure Resources and get automated alerts on probable anamolies.",
-    tags: [
-      {
-        name: "AWS",
-        color: "blue-text-gradient",
-      },
-      {
-        name: "Firebase",
-        color: "green-text-gradient",
-      },
-      {
-        name: "Magic UI",
-        color: "pink-text-gradient",
-      },
-    ],
-    image: cloudanamoly,
-    source_code_link: "https://github.com/beingsage/anamoly",
+      "Built a LeetCode-style platform with 100+ real-world engineering problems, auto-graded in sandboxed containers with under 2 s median feedback.",
+    tags: ["Sandboxed grading", "Engineering problems"],
+    visual: "practice",
   },
 ];
 
-export { services, technologies, experiences, testimonials, projects };
+export const experiences = [
+  {
+    title: "Software Engineer Intern",
+    company: "Enaidel",
+    date: "Oct 2025 — Dec 2025",
+    points: [
+      "Developed a role-based access control admin panel for managing user permissions.",
+      "Contributed to opinion trading algorithms and backend API routes, with Redis caching.",
+    ],
+  },
+  {
+    title: "Frontend Intern",
+    company: "Blueplanet Solutions",
+    date: "Apr 2024 — Jul 2024",
+    points: [
+      "Designed static marketing websites and a full attendance management database system.",
+      "Guided offline and online teams through implementation of the CJN pilot project.",
+    ],
+  },
+];
+
+export const training = {
+  title: "Backend Development Training",
+  company: "Nullclass Ed-Tech",
+  description:
+    "End-to-end backend development and microservices architecture training.",
+};
+
+export const research = {
+  paper: {
+    title: "NeuroRAG: Polychronous Multimodal Spiking Memory",
+    status: "Preprint",
+    date: "Jul 2026 — Oct 2026",
+    description:
+      "Explores episodic memory and multimodal binding using spiking neural dynamics, recurrent attractor networks, and polychronous spike timing.",
+    results: [
+      { value: "1,000", label: "image-text episodes stored" },
+      { value: "~90%", label: "recall from 30%-corrupted cues" },
+      { value: "~5×", label: "fewer synaptic operations than a dense Hopfield baseline" },
+    ],
+  },
+  poster: {
+    title:
+      "Leveraging AI for Enhanced Internet-Based Cognitive Behavioral Therapy: A Framework for Personalized Digital Mental Healthcare",
+    venue: "Government Institute of Medical Sciences (GIMS’25)",
+    description:
+      "A framework for personalized digital mental healthcare, presented as a research poster.",
+    image: "/proofs/gims-icbt-poster.webp",
+  },
+  internship: {
+    organization: "Suvidha Foundation",
+    description:
+      "Research internship developing explainable neural summarizers for patient-centric medical reports.",
+  },
+};
+
+export const skillGroups = [
+  {
+    name: "AI Engineering",
+    skills: [
+      "MLflow", "LangSmith", "LangChain", "LlamaIndex", "LangGraph", "Langfuse",
+      "PyTorch", "Hugging Face Transformers", "vLLM", "LiteLLM", "Model Serving",
+      "Model Quantization", "Ragas", "DeepEval", "Promptfoo", "MCP", "AI Agents",
+      "AI Guardrails", "PEFT", "LoRA", "QLoRA", "RAG", "Pinecone", "Qdrant",
+    ],
+  },
+  {
+    name: "Backend Engineering",
+    skills: [
+      "FastAPI", "REST APIs", "GraphQL", "PostgreSQL", "Redis", "Kafka",
+      "RabbitMQ", "OAuth", "JWT", "SQLAlchemy", "Pydantic", "Asyncio", "Webhooks",
+      "Rate Limiting", "Microservices",
+    ],
+  },
+  {
+    name: "Cloud Services",
+    skills: [
+      "IAM", "EC2", "S3", "RDS", "Lambda", "ECS", "EKS", "API Gateway", "SQS",
+      "SNS", "CloudFront", "Route 53", "CloudWatch",
+    ],
+  },
+  {
+    name: "Cloud ML Platforms",
+    skills: [
+      "AWS SageMaker", "GCP Vertex AI", "Bedrock", "Model Garden", "SageMaker Endpoints",
+      "Vertex AI Pipelines", "Hugging Face Hub", "Cloud Run", "Lambda@Edge", "AutoML",
+      "Feature Store (SageMaker / Vertex)",
+    ],
+  },
+  {
+    name: "Data Engineering",
+    skills: [
+      "Databricks", "Python", "SQL", "Apache Kafka", "Spark", "PySpark", "Airflow",
+      "dbt", "Debezium", "PostgreSQL", "Snowflake", "Delta Lake", "Iceberg", "Parquet",
+      "S3", "OpenLineage", "Pandas",
+    ],
+  },
+  {
+    name: "DevOps",
+    skills: [
+      "Docker", "Linux", "Kubernetes", "Terraform", "Jenkins", "Argo CD",
+      "Prometheus", "Grafana", "OpenTelemetry",
+    ],
+  },
+];
+
+export const plannedCertifications = [
+  { name: "NCA-GENL: Generative AI LLMs, Associate", issuer: "NVIDIA", date: "Dec 2026" },
+  { name: "AIP-C01: AWS Certified Generative AI Developer, Professional", issuer: "AWS", date: "Dec 2026" },
+  { name: "SAA-C03: AWS Certified Solutions Architect, Associate", issuer: "AWS", date: "Dec 2026" },
+  { name: "MLA-C02: AWS Certified Machine Learning Engineer, Associate", issuer: "AWS", date: "Nov 2026" },
+  { name: "DP-700: Fabric Data Engineer, Associate", issuer: "Microsoft", date: "Nov 2026" },
+];
+
+export const courses = [
+  { name: "Practical High Performance Computing (CS55)", provider: "IIT Kanpur", date: "May 2025" },
+  { name: "Competitive Programming (CS36)", provider: "IIT Gandhinagar", date: "Apr 2024" },
+  { name: "Python for Data Science", provider: "IIT Madras", date: "Jan 2024" },
+  { name: "Full Stack Developer Bootcamp (0 to 1)", provider: "GeeksforGeeks", date: "Dec 2023" },
+];
+
+export const education = [
+  {
+    degree: "Bachelor of Technology, Computer Science and Engineering",
+    institution: "Amity University, Delhi",
+    date: "Aug 2023 — Aug 2027",
+  },
+  {
+    degree: "Higher Secondary Certificate, PCM",
+    institution: "Playway English School, Uttar Pradesh",
+    date: "Apr 2020 — Apr 2022",
+  },
+];
+
+export const highlights = {
+  hackathons: [
+    "Winner — Cyber-Cup, Techno-Venza",
+    "Finalist — Shield 1.0, Hackdata ’25, Technocrats, Economic Times AI ’26",
+  ],
+  openSource:
+    "Contributed to the Keploy open-source repository during Winter of Code 5.0.",
+  problemSolving: "Solved 200+ data structures and algorithms problems across LeetCode and CodeForces.",
+  proofs: [
+    {
+      title: "Economic Times AI Hackathon 2026",
+      detail: "Semifinalist certificate",
+      image: "/proofs/economic-times-ai-2026.webp",
+      alt: "Economic Times AI Hackathon 2026 semifinalist certificate for Sujal Srivastava",
+    },
+    {
+      title: "Hackdata ’25",
+      detail: "Certificate of participation",
+      image: "/proofs/hackdata-2025.webp",
+      alt: "Hackdata ’25 certificate of participation for Sujal Srivastava",
+    },
+  ],
+};
+
+export const contact = {
+  email: "sujal.leadarchitect@gmail.com",
+  phone: "+91-8707793116",
+  location: "Noida, India",
+};
