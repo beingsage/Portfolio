@@ -24,7 +24,7 @@ const COMMAND_HINTS = [
 ];
 
 export default function CommandPalette() {
-  const { personal, projects } = usePortfolioContent();
+  const { personal, projects, media } = usePortfolioContent();
   const terminalUser = personal.name.trim().split(/\s+/)[0]?.toLowerCase() || "sujal";
   const [isOpen, setIsOpen] = useState(false);
   const [input, setInput] = useState("");
@@ -205,8 +205,8 @@ export default function CommandPalette() {
           <div className="space-y-2 text-xs">
             <p className="text-[#2da44e] font-bold font-mono">📄 Triggering Resume Download...</p>
             <a
-              href="/Sujal_Srivastava_Resume.pdf"
-              download="Sujal_Srivastava_Resume.pdf"
+              href={media.resumePdf}
+              download={media.resumePdf.split("/").pop() || "resume.pdf"}
               className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-white text-[#242426] font-semibold text-xs mt-1"
             >
               <Download size={13} />
@@ -216,8 +216,8 @@ export default function CommandPalette() {
         );
         // Automatically trigger download
         const a = document.createElement("a");
-        a.href = "/Sujal_Srivastava_Resume.pdf";
-        a.download = "Sujal_Srivastava_Resume.pdf";
+        a.href = media.resumePdf;
+        a.download = media.resumePdf.split("/").pop() || "resume.pdf";
         document.body.appendChild(a);
         a.click();
         document.body.removeChild(a);
