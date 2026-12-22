@@ -1,0 +1,38 @@
+/* ==========================================================================
+   Circular Iris Reveal Animation (ScrollTrigger Mask Expansion)
+   ========================================================================== */
+
+.about-reveal-wrapper {
+  position: relative;
+  width: 100%;
+  overflow: visible;
+}
+
+.about-reveal-pin {
+  position: relative;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: visible;
+}
+
+/* GPU-accelerated circular clip-path mask during entrance, crisp afterwards */
+.about-circular-mask {
+  position: relative;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Fallback & Accessibility for Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  .about-circular-mask {
+    clip-path: none !important;
+    -webkit-clip-path: none !important;
+    will-change: auto !important;
+  }
+}

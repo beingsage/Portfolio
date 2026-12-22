@@ -1,0 +1,30 @@
+# Sujal Srivastava — Portfolio Reference
+
+Sujal Srivastava is an applied AI engineer based in Noida, India. His work spans agentic systems and reliable AI across MLOps, LLMOps, AIOps, cloud LLMs, inference stacks, data engineering, and AI engineering.
+
+## Current projects
+
+### OneAI
+
+A multi-cloud agentic remediation platform using LangGraph and MCP across AWS, GCP, and Azure.
+
+### Kendra
+
+An agent memory service for SQL, graph, and text events, with replay-driven inference and multi-hop question answering.
+
+### Codex
+
+An engineering practice platform with real-world problems and sandboxed automatic grading.
+
+## Research
+
+NeuroRAG explores episodic memory and multimodal binding using spiking neural dynamics, recurrent attractor networks, and polychronous spike timing.
+
+## Profiles and contact
+
+- Portfolio repository: https://github.com/beingsage/Portfolio
+- GitHub: https://github.com/beingsage
+- Hashnode: https://hashnode.com/@sujal-beingsage
+- YouTube: https://www.youtube.com/@bitsage_yt
+- Book a meeting: https://cal.com/sujal-lead-architect-6uybyn/30min
+- Contact email: sujal.leadarchitect@gmail.com

@@ -1,0 +1,103 @@
+.sharingon-wrapper {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  user-select: none;
+}
+
+.sharingon {
+  position: relative;
+  width: 6em;
+  height: 6em;
+  background-color: #d62222;
+  border: 5px solid #111111;
+  border-radius: 50%;
+  box-shadow: 0 4px 20px rgba(214, 34, 34, 0.35), inset 0 0 12px rgba(0, 0, 0, 0.6);
+  font-size: clamp(10px, 1.1vw, 13px);
+  box-sizing: border-box;
+  overflow: visible;
+  flex-shrink: 0;
+  will-change: transform;
+}
+
+/* Optional CSS class for spin-on-demand */
+.sharingon.is-spinning {
+  animation: rot 1.4s ease-out 1;
+}
+
+.sharingon .ring {
+  position: absolute;
+  content: "";
+  left: 50%;
+  top: 50%;
+  width: 3.5em;
+  height: 3.5em;
+  border: 3.5px solid rgba(110, 13, 13, 0.55);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  box-sizing: border-box;
+}
+
+.sharingon .ring,
+.sharingon .to,
+.sharingon .circle {
+  border-radius: 50%;
+}
+
+.sharingon .to,
+.sharingon .circle {
+  position: absolute;
+  content: "";
+  width: 0.9em;
+  height: 0.9em;
+  background-color: #111111;
+  box-sizing: border-box;
+}
+
+.sharingon .to:nth-child(1) {
+  top: -0.5em;
+  left: 50%;
+  transform: translate(-40%);
+}
+
+.sharingon .to::before {
+  content: "";
+  position: absolute;
+  top: -0.5em;
+  right: -0.2em;
+  width: 1.1em;
+  height: 0.9em;
+  box-sizing: border-box;
+  border-left: 1.1em solid #111111;
+  border-radius: 100% 0 0;
+}
+
+.sharingon .to:nth-child(2) {
+  bottom: 0.5em;
+  left: -0.35em;
+  transform: rotate(-120deg);
+}
+
+.sharingon .to:nth-child(3) {
+  bottom: 0.5em;
+  right: -0.35em;
+  transform: rotate(120deg);
+}
+
+.sharingon .circle {
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  box-shadow: 0 0 16px 1px rgba(0, 0, 0, 0.8);
+  width: 1em;
+  height: 1em;
+}
+
+@keyframes rot {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}

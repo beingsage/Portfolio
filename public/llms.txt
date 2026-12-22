@@ -1,0 +1,19 @@
+# Sujal Srivastava
+
+- Role: Applied AI Engineer
+- Location: Noida, India
+- Focus: Agentic systems, reliable AI, MLOps, LLMOps, AIOps, cloud LLMs, inference stacks, data engineering, and AI engineering
+- GitHub: https://github.com/beingsage
+- Hashnode: https://hashnode.com/@sujal-beingsage
+- YouTube: https://www.youtube.com/@bitsage_yt
+- Meeting: https://cal.com/sujal-lead-architect-6uybyn/30min
+
+## Projects
+
+- OneAI: Multi-cloud agentic remediation across AWS, GCP, and Azure.
+- Kendra: Agent memory and replay-driven inference for SQL, graph, and text events.
+- Codex: Engineering practice platform with sandboxed automatic grading.
+
+## Research
+
+NeuroRAG explores episodic memory and multimodal binding using spiking neural dynamics.

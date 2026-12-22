@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="720" viewBox="0 0 960 720" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="85" y1="30" x2="875" y2="690" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#1D2928"/>
+      <stop offset="1" stop-color="#091312"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="170" y1="200" x2="790" y2="550" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#D8FF8A"/>
+      <stop offset="1" stop-color="#5EE0B8"/>
+    </linearGradient>
+    <pattern id="grid" width="36" height="36" patternUnits="userSpaceOnUse">
+      <path d="M36 0H0V36" stroke="#D8FF8A" stroke-opacity=".045"/>
+    </pattern>
+  </defs>
+  <path fill="url(#bg)" d="M0 0h960v720H0z"/>
+  <path fill="url(#grid)" d="M0 0h960v720H0z"/>
+  <text x="64" y="76" fill="#9EB4A8" font-family="monospace" font-size="16" letter-spacing="3">CODEX / ENGINEERING PRACTICE</text>
+  <rect x="93" y="143" width="774" height="434" rx="22" fill="#101A18" stroke="#759487" stroke-opacity=".55"/>
+  <path d="M93 199h774" stroke="#759487" stroke-opacity=".45"/>
+  <circle cx="127" cy="171" r="7" fill="#F17972"/><circle cx="151" cy="171" r="7" fill="#E9C45E"/><circle cx="175" cy="171" r="7" fill="#7ED08E"/>
+  <text x="218" y="177" fill="#8EA59A" font-family="monospace" font-size="13">problem_042.py</text>
+  <g font-family="monospace" font-size="19">
+    <text x="141" y="250" fill="#82978C">01</text><text x="190" y="250" fill="#D5E4D9">def</text><text x="236" y="250" fill="#C5E89B"> solve(graph):</text>
+    <text x="141" y="291" fill="#82978C">02</text><text x="190" y="291" fill="#D5E4D9">    visited =</text><text x="336" y="291" fill="#A7DDC8"> set()</text>
+    <text x="141" y="332" fill="#82978C">03</text><text x="190" y="332" fill="#D5E4D9">    queue =</text><text x="314" y="332" fill="#A7DDC8"> [start]</text>
+    <text x="141" y="373" fill="#82978C">04</text><text x="190" y="373" fill="#D5E4D9">    while queue:</text>
+    <text x="141" y="414" fill="#82978C">05</text><text x="190" y="414" fill="#D5E4D9">        node = queue.pop(0)</text>
+  </g>
+  <rect x="141" y="455" width="677" height="82" rx="13" fill="#14231E" stroke="#5FE0B8" stroke-opacity=".35"/>
+  <circle cx="175" cy="496" r="15" fill="#5FE0B8" fill-opacity=".17"/>
+  <path d="m168 496 5 5 10-12" stroke="#B8FF96" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="207" y="491" fill="#B8FF96" font-family="monospace" font-size="15">All tests passed</text>
+  <text x="207" y="516" fill="#8EA59A" font-family="monospace" font-size="12">sandboxed grader · feedback in under 2s</text>
+  <rect x="664" y="482" width="124" height="29" rx="14.5" fill="url(#accent)" fill-opacity=".13"/>
+  <text x="726" y="501" fill="#D8FF8A" font-family="monospace" font-size="11" text-anchor="middle">RUN AGAIN ↗</text>
+  <circle cx="858" cy="648" r="5" fill="#B8FF96"/>
+</svg>

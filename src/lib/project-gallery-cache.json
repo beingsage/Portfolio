@@ -1,0 +1,68 @@
+[
+  {
+    "id": 1482380648,
+    "name": "Prism-SpectoV",
+    "url": "https://github.com/beingsage/Prism-SpectoV",
+    "description": null,
+    "language": "Python",
+    "stars": 0,
+    "forks": 0,
+    "updatedAt": "2026-12-03T18:54:51Z",
+    "topics": []
+  },
+  {
+    "id": 1309048219,
+    "name": "KARMA_SYSTEM-PS8-ETAI",
+    "url": "https://github.com/beingsage/KARMA_SYSTEM-PS8-ETAI",
+    "description": null,
+    "language": "Python",
+    "stars": 0,
+    "forks": 1,
+    "updatedAt": "2026-07-24T07:37:17Z",
+    "topics": []
+  },
+  {
+    "id": 1226491746,
+    "name": "Tensor-App",
+    "url": "https://github.com/beingsage/Tensor-App",
+    "description": null,
+    "language": "TypeScript",
+    "stars": 0,
+    "forks": 0,
+    "updatedAt": "2026-05-01T13:23:14Z",
+    "topics": []
+  },
+  {
+    "id": 1072709803,
+    "name": "HEMS-Home_Energy_Management_System",
+    "url": "https://github.com/beingsage/HEMS-Home_Energy_Management_System",
+    "description": null,
+    "language": "TypeScript",
+    "stars": 0,
+    "forks": 0,
+    "updatedAt": "2025-12-06T08:09:50Z",
+    "topics": []
+  },
+  {
+    "id": 838409836,
+    "name": "Youtube_Clone",
+    "url": "https://github.com/beingsage/Youtube_Clone",
+    "description": "This is youtube clone in MERN stack.",
+    "language": "JavaScript",
+    "stars": 1,
+    "forks": 1,
+    "updatedAt": "2025-08-23T05:00:38Z",
+    "topics": []
+  },
+  {
+    "id": 870751254,
+    "name": "Crypto_Mania",
+    "url": "https://github.com/beingsage/Crypto_Mania",
+    "description": "A Detailed Analytics Platform for Crypto Lovers.",
+    "language": "TypeScript",
+    "stars": 1,
+    "forks": 0,
+    "updatedAt": "2025-08-23T05:00:34Z",
+    "topics": []
+  }
+]

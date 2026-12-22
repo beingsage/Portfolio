@@ -1,0 +1,135 @@
+.abstergo-wrapper {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 76px;
+  height: 68px;
+  user-select: none;
+  flex-shrink: 0;
+}
+
+.abstergo-loader {
+  --primary: #4E60E6;
+  --secondary: rgba(78, 96, 230, 0.85);
+  --shadow-blur: 12px;
+  --animation-duration: 2s;
+  width: 103px;
+  height: 90px;
+  position: relative;
+  transform: scale(0.68);
+  transform-origin: center;
+}
+
+@media (max-width: 640px) {
+  .abstergo-wrapper {
+    width: 60px;
+    height: 54px;
+  }
+  .abstergo-loader {
+    transform: scale(0.55);
+  }
+}
+
+.abstergo-loader * {
+  box-sizing: content-box;
+}
+
+.abstergo-loader div {
+  width: 50px;
+  border-right: 12px solid transparent;
+  border-left: 12px solid transparent;
+  border-top: 21px solid var(--primary);
+  position: absolute;
+  filter: drop-shadow(0 0 var(--shadow-blur) var(--secondary)) drop-shadow(0 0 20px rgba(44, 52, 128, 0.65));
+  transition: border-top-color 0.3s ease, filter 0.3s ease;
+}
+
+.abstergo-loader:hover div {
+  --primary: #7080FF;
+  --secondary: rgba(112, 128, 255, 0.95);
+  --shadow-blur: 16px;
+}
+
+.abstergo-loader div:nth-child(1) {
+  top: 27px;
+  left: 7px;
+  rotate: -60deg;
+  animation: line1 var(--animation-duration) linear infinite alternate;
+}
+
+.abstergo-loader div:nth-child(2) {
+  bottom: 2px;
+  left: 0;
+  rotate: 180deg;
+  animation: line2 var(--animation-duration) linear infinite alternate;
+}
+
+.abstergo-loader div:nth-child(3) {
+  bottom: 16px;
+  right: -9px;
+  rotate: 60deg;
+  animation: line3 var(--animation-duration) linear infinite alternate;
+}
+
+.abstergo-loader:hover div:nth-child(1) {
+  top: 21px;
+  left: 14px;
+  rotate: 60deg;
+}
+
+.abstergo-loader:hover div:nth-child(2) {
+  bottom: 5px;
+  left: -8px;
+  rotate: 300deg;
+}
+
+.abstergo-loader:hover div:nth-child(3) {
+  bottom: 7px;
+  right: -11px;
+  rotate: 180deg;
+}
+
+@keyframes line1 {
+  0%,
+  40% {
+    top: 27px;
+    left: 7px;
+    rotate: -60deg;
+  }
+  60%,
+  100% {
+    top: 22px;
+    left: 14px;
+    rotate: 60deg;
+  }
+}
+
+@keyframes line2 {
+  0%,
+  40% {
+    bottom: 2px;
+    left: 0;
+    rotate: 180deg;
+  }
+  60%,
+  100% {
+    bottom: 5px;
+    left: -8px;
+    rotate: 300deg;
+  }
+}
+
+@keyframes line3 {
+  0%,
+  40% {
+    bottom: 16px;
+    right: -9px;
+    rotate: 60deg;
+  }
+  60%,
+  100% {
+    bottom: 7px;
+    right: -11px;
+    rotate: 180deg;
+  }
+}

@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="720" viewBox="0 0 960 720" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="110" y1="30" x2="850" y2="700" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#202044"/>
+      <stop offset="1" stop-color="#0B1020"/>
+    </linearGradient>
+    <linearGradient id="line" x1="170" y1="200" x2="790" y2="520" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#70E1FF"/>
+      <stop offset=".52" stop-color="#A993FF"/>
+      <stop offset="1" stop-color="#FFB887"/>
+    </linearGradient>
+    <radialGradient id="halo" cx="0" cy="0" r="1" gradientTransform="matrix(300 0 0 260 480 362)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#7E8CFF" stop-opacity=".27"/>
+      <stop offset="1" stop-color="#7E8CFF" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <path fill="url(#bg)" d="M0 0h960v720H0z"/>
+  <path fill="url(#halo)" d="M0 0h960v720H0z"/>
+  <text x="64" y="76" fill="#B7B8DA" font-family="monospace" font-size="16" letter-spacing="3">KENDRA / EPISODIC MEMORY</text>
+  <g stroke="url(#line)" stroke-width="2" stroke-opacity=".72">
+    <path d="m271 270 152 69 117-104 141 87M271 270l34 173 118-104 115 131 143-168M305 443l180 27 55-235m-55 235 196 4"/>
+    <path d="m423 339 117 67 141-84"/>
+  </g>
+  <g fill="#111A31" stroke="url(#line)" stroke-width="3">
+    <circle cx="271" cy="270" r="22"/><circle cx="423" cy="339" r="27"/>
+    <circle cx="540" cy="235" r="20"/><circle cx="681" cy="322" r="25"/>
+    <circle cx="305" cy="443" r="18"/><circle cx="485" cy="470" r="27"/>
+    <circle cx="681" cy="474" r="20"/>
+  </g>
+  <g fill="#F5F5FF">
+    <circle cx="271" cy="270" r="5"/><circle cx="423" cy="339" r="7"/>
+    <circle cx="540" cy="235" r="5"/><circle cx="681" cy="322" r="6"/>
+    <circle cx="305" cy="443" r="4"/><circle cx="485" cy="470" r="7"/>
+    <circle cx="681" cy="474" r="5"/>
+  </g>
+  <g font-family="monospace" font-size="12" fill="#BEC4E5">
+    <text x="227" y="230">SQL EVENT</text><text x="386" y="300">GRAPH LINK</text>
+    <text x="516" y="199">TEXT EPISODE</text><text x="648" y="282">RECALL</text>
+    <text x="272" y="490">TIME</text><text x="445" y="524">REPLAY</text>
+    <text x="650" y="514">ANSWER</text>
+  </g>
+  <rect x="337" y="578" width="286" height="52" rx="26" fill="#171C36" stroke="#8988FF" stroke-opacity=".6"/>
+  <text x="480" y="610" fill="#E2E2FF" font-family="monospace" font-size="13" letter-spacing="1" text-anchor="middle">MULTI-HOP RETRIEVAL</text>
+  <circle cx="858" cy="648" r="5" fill="#70E1FF"/>
+</svg>

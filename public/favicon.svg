@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <!-- Outer Pill Border (Pure Crisp White) -->
+  <rect x="12" y="34" width="104" height="60" rx="30" ry="30" stroke="#FFFFFF" stroke-width="11" fill="none" />
+  <!-- Two Inner Dots -->
+  <circle cx="46" cy="64" r="13" fill="#FFFFFF" />
+  <circle cx="82" cy="64" r="13" fill="#FFFFFF" />
+</svg>

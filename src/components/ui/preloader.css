@@ -1,0 +1,238 @@
+/* Architectural Brushed Titanium ASR Preloader Styles */
+
+#preloader-container {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  user-select: none;
+  cursor: pointer;
+  overflow: hidden;
+  contain: strict;
+}
+
+#preloader-container .liquid-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 2;
+  pointer-events: none;
+}
+
+/* CNC-Machined Diagonal Brushed Titanium Micro-Texture */
+#preloader-container .pl-brushed-metal {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  opacity: 0.48;
+  background-image:
+    repeating-linear-gradient(
+      -38deg,
+      rgba(255, 255, 255, 0.024) 0px,
+      rgba(255, 255, 255, 0.024) 1px,
+      transparent 1px,
+      transparent 4px
+    ),
+    repeating-linear-gradient(
+      -38deg,
+      rgba(148, 163, 184, 0.018) 0px,
+      rgba(148, 163, 184, 0.018) 2px,
+      transparent 2px,
+      transparent 9px
+    );
+}
+
+/* Directional Overhead Studio Light Beam */
+#preloader-container .pl-studio-beam {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+  opacity: 0;
+  background: linear-gradient(
+    132deg,
+    rgba(248, 250, 252, 0.09) 0%,
+    rgba(203, 213, 225, 0.045) 28%,
+    rgba(15, 23, 42, 0.01) 56%,
+    rgba(5, 7, 11, 0.55) 100%
+  );
+  will-change: opacity;
+}
+
+/* Fine Brushed Metal / Film Micro-Grain Overlay */
+#preloader-container .pl-grain {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+  opacity: 0.038;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+}
+
+/* Ultra-Subtle AI/ML & Systems Coding Syntax Backdrop */
+#preloader-container .pl-code-backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  pointer-events: none;
+  overflow: hidden;
+  font-family: var(--font-geist-mono), "JetBrains Mono", monospace;
+  -webkit-mask-image: radial-gradient(
+    ellipse 82% 76% at 50% 50%,
+    rgba(0, 0, 0, 0.25) 0%,
+    rgba(0, 0, 0, 0.95) 46%,
+    rgba(0, 0, 0, 0) 94%
+  );
+  mask-image: radial-gradient(
+    ellipse 82% 76% at 50% 50%,
+    rgba(0, 0, 0, 0.25) 0%,
+    rgba(0, 0, 0, 0.95) 46%,
+    rgba(0, 0, 0, 0) 94%
+  );
+}
+
+#preloader-container .pl-code-snippet {
+  position: absolute;
+  font-size: clamp(9px, 1vw, 11px);
+  line-height: 1.65;
+  letter-spacing: 0.04em;
+  color: #cbd5e1;
+  white-space: pre;
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+#preloader-container .pl-code-token-dim {
+  color: #64748b;
+}
+
+#preloader-container .pl-code-token-hi {
+  color: #f8fafc;
+}
+
+#preloader-container .preloader-content {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  pointer-events: none;
+  will-change: transform, opacity, filter;
+  padding: 1rem;
+}
+
+#preloader-container .asr-logo {
+  width: min(86vw, 490px);
+  height: auto;
+  overflow: visible;
+  filter: drop-shadow(0 14px 28px rgba(0, 0, 0, 0.78));
+}
+
+#preloader-container .asr-logo text {
+  font-family: var(--font-cinzel-decorative), "Cinzel Decorative", Georgia, serif;
+  font-weight: 700;
+  font-size: 146px;
+}
+
+#preloader-container .asr-ink {
+  fill: url(#titaniumSheenGrad);
+  fill-opacity: 0;
+  stroke: url(#titaniumSheenGrad);
+  stroke-width: 1.7;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  stroke-dasharray: 2200;
+  stroke-dashoffset: 2200;
+}
+
+#preloader-container .asr-swoosh {
+  fill: none;
+  stroke: url(#titaniumSheenGrad);
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+
+#preloader-container .asr-dust {
+  opacity: 0;
+}
+
+#preloader-container .asr-name-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  margin-top: -6px;
+  text-align: center;
+}
+
+#preloader-container .asr-name {
+  font-family: var(--font-geist), "Plus Jakarta Sans", sans-serif;
+  font-size: clamp(12px, 2.3vw, 15px);
+  font-weight: 600;
+  letter-spacing: 0.34em;
+  color: #f1f5f9;
+  display: inline-flex;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+#preloader-container .asr-name-char {
+  display: inline-block;
+  opacity: 0;
+  will-change: transform, opacity, filter;
+}
+
+#preloader-container .asr-subtitle {
+  font-family: var(--font-geist), "Plus Jakarta Sans", sans-serif;
+  font-size: 10px;
+  font-weight: 500;
+  text-transform: uppercase;
+  color: #94a3b8;
+  letter-spacing: 0.55em;
+  opacity: 0;
+}
+
+/* Minimal Bottom Hairline Progress Gauge */
+#preloader-container .pl-footer-bar {
+  position: absolute;
+  bottom: 32px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 12;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  pointer-events: none;
+  width: max-content;
+}
+
+#preloader-container .pl-track {
+  width: 140px;
+  height: 1px;
+  background: rgba(226, 232, 240, 0.14);
+  overflow: hidden;
+}
+
+#preloader-container .pl-fill {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, #64748b, #f8fafc, #94a3b8);
+  transform: scaleX(0);
+  transform-origin: left center;
+  will-change: transform;
+}
+
+#preloader-container .pl-skip-hint {
+  font-family: var(--font-geist), "Plus Jakarta Sans", sans-serif;
+  font-size: 9px;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: rgba(226, 232, 240, 0.38);
+}
