@@ -8,7 +8,7 @@ import { openContact } from "@/lib/contact-modal";
 
 type HistoryItem = { id: number; command: string; output: React.ReactNode };
 
-const commands = ["help", "whoami", "projects", "skills", "contact", "clear", "exit"];
+const commands = ["help", "whoami", "projects", "skills", "contact", "studio --key", "clear", "exit"];
 
 export default function PortfolioTerminal() {
   const { personal, projects, skills } = usePortfolioContent();
@@ -79,6 +79,10 @@ export default function PortfolioTerminal() {
       case "contact":
         output = <div className="space-y-1"><p>{personal.email}</p><button type="button" className="text-lime-300 underline" onClick={openContact}>Open the contact form</button></div>;
         break;
+      case "studio --key":
+        sessionStorage.setItem("portfolio-studio-terminal-entry", "true");
+        window.location.assign("/studio#owner-key");
+        return;
       default:
         output = <p className="text-rose-300">Unknown command. Type help to see available commands.</p>;
     }

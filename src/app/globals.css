@@ -408,6 +408,37 @@ button:enabled, summary { cursor: pointer; }
   background: linear-gradient(to top, color-mix(in srgb, var(--hero) 28%, transparent), transparent 55%);
 }
 
+.hero-story {
+  position: relative;
+  isolation: isolate;
+  background: var(--hero);
+}
+
+.hero-backdrop {
+  position: sticky;
+  top: 0;
+  z-index: 0;
+  height: 100vh;
+  height: 100dvh;
+  margin-bottom: -100vh;
+  margin-bottom: -100dvh;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.hero-background-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 24% center;
+  transform: scale(1.16);
+  transform-origin: left center;
+  -webkit-mask-image: linear-gradient(90deg, rgb(0 0 0 / 3%) 0%, rgb(0 0 0 / 8%) 32%, #000 74%);
+  mask-image: linear-gradient(90deg, rgb(0 0 0 / 3%) 0%, rgb(0 0 0 / 8%) 32%, #000 74%);
+}
+
 .hero-image-mask {
   -webkit-mask-image: linear-gradient(90deg, rgb(0 0 0 / 20%) 0%, #000 100%);
   mask-image: linear-gradient(90deg, rgb(0 0 0 / 20%) 0%, #000 100%);
@@ -416,6 +447,14 @@ button:enabled, summary { cursor: pointer; }
 @media (max-width: 1023px) {
   .hero-overlay {
     background: linear-gradient(to top, color-mix(in srgb, var(--hero) 34%, transparent), transparent 55%);
+  }
+
+  .hero-background-video {
+    object-position: 82% center;
+    transform: scale(1.08);
+    transform-origin: right center;
+    -webkit-mask-image: linear-gradient(90deg, rgb(0 0 0 / 1%) 0%, rgb(0 0 0 / 8%) 42%, #000 88%);
+    mask-image: linear-gradient(90deg, rgb(0 0 0 / 1%) 0%, rgb(0 0 0 / 8%) 42%, #000 88%);
   }
 }
 

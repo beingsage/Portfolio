@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { ArrowLeft, LockKeyhole, LogOut } from "lucide-react";
 import ThemeToggle from "@/components/ui/ThemeToggle";
@@ -16,6 +16,17 @@ export default function Studio({ authenticated, configured }: { authenticated: b
   const [active, setActive] = useState(panels[0]);
   const [error, setError] = useState("");
   const [pending, setPending] = useState(false);
+
+  useEffect(() => {
+    if (window.location.hash === "#owner-key") {
+      const frame = window.requestAnimationFrame(() => {
+        const input = document.getElementById("owner-key");
+        input?.focus({ preventScroll: true });
+        input?.scrollIntoView({ block: "center" });
+      });
+      return () => window.cancelAnimationFrame(frame);
+    }
+  }, []);
 
   async function session(key?: FormDataEntryValue | null) {
     setPending(true);
@@ -71,7 +82,7 @@ export default function Studio({ authenticated, configured }: { authenticated: b
             event.preventDefault();
             session(new FormData(event.currentTarget).get("key"));
           }}>
-            <label>Owner key<input type="password" autoComplete="current-password" required name="key" /></label>
+            <label>Owner key<input id="owner-key" type="password" autoComplete="current-password" autoFocus required name="key" /></label>
             <button disabled={pending} className="studio-button">{pending ? "Signing in…" : "Sign in"}</button>
             <p role="alert">{error}</p>
           </form> : <p>Studio access has not been configured.</p>}

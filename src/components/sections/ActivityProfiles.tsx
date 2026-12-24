@@ -1,26 +1,43 @@
 "use client";
 
 import { useState, type ReactNode } from "react";
-import { Braces, Briefcase, Clapperboard, PenLine } from "lucide-react";
-import { GithubIcon } from "@/components/ui/GithubIcon";
+import { Braces, Clapperboard, Hash } from "lucide-react";
+import { GithubIcon, LinkedinIcon } from "@/components/ui/GithubIcon";
 import LeetCodeActivity from "@/components/sections/LeetCodeActivity";
 import MediaGallery from "@/components/sections/MediaGallery";
+import ActivityProfileHeading from "@/components/sections/ActivityProfileHeading";
 import { usePortfolioContent } from "@/components/studio/PortfolioContentProvider";
+import { openProfileViewer } from "@/lib/profile-viewer";
 
 type Platform = "github" | "leetcode" | "linkedin" | "hashnode" | "youtube";
 
 const platforms: Array<{ id: Platform; label: string; icon: ReactNode }> = [
   { id: "github", label: "GitHub", icon: <GithubIcon size={16} /> },
   { id: "leetcode", label: "LeetCode", icon: <Braces size={16} /> },
-  { id: "linkedin", label: "LinkedIn", icon: <Briefcase size={16} /> },
-  { id: "hashnode", label: "Hashnode", icon: <PenLine size={16} /> },
+  { id: "linkedin", label: "LinkedIn", icon: <LinkedinIcon size={16} /> },
+  { id: "hashnode", label: "Hashnode", icon: <Hash size={16} /> },
   { id: "youtube", label: "YouTube", icon: <Clapperboard size={16} /> },
 ];
+
+const profilePlatform: Record<Platform, "GitHub" | "LeetCode" | "LinkedIn" | "Hashnode" | "YouTube"> = {
+  github: "GitHub",
+  leetcode: "LeetCode",
+  linkedin: "LinkedIn",
+  hashnode: "Hashnode",
+  youtube: "YouTube",
+};
 
 export default function ActivityProfiles({ children }: { children: ReactNode }) {
   const { experience, personal } = usePortfolioContent();
   const [activePlatform, setActivePlatform] = useState<Platform>("github");
   const workExperience = experience.filter((item) => item.type === "work");
+  const profileUrls: Record<Platform, string> = {
+    github: personal.github || `https://github.com/${encodeURIComponent(personal.githubUsername)}`,
+    leetcode: personal.leetcode,
+    linkedin: personal.linkedin,
+    hashnode: personal.hashnode,
+    youtube: "https://www.youtube.com/@bitsage_yt",
+  };
 
   return (
     <section id="github" className="w-full bg-ice">
@@ -35,7 +52,10 @@ export default function ActivityProfiles({ children }: { children: ReactNode }) 
                   key={id}
                   type="button"
                   aria-pressed={activePlatform === id}
-                  onClick={() => setActivePlatform(id)}
+                  onClick={() => {
+                    setActivePlatform(id);
+                    openProfileViewer({ platform: profilePlatform[id], url: profileUrls[id] });
+                  }}
                   className={`inline-flex shrink-0 items-center gap-2 whitespace-nowrap rounded-lg px-3 py-2 text-xs font-semibold transition sm:px-4 sm:text-sm ${
                     activePlatform === id
                       ? "bg-[#172B3A] text-white shadow-sm"
@@ -59,15 +79,15 @@ export default function ActivityProfiles({ children }: { children: ReactNode }) 
         ) : activePlatform === "linkedin" ? (
           <section aria-labelledby="linkedin-activity-title" className="bg-ice px-4 py-10 sm:px-8 sm:py-14 lg:px-12">
             <div className="w-full">
-              <header className="flex flex-wrap items-end justify-between gap-5 border-b border-blue-ink/15 pb-6">
-                <div>
-                  <p className="font-mono text-xs uppercase tracking-[0.18em] text-blue-muted">Professional network</p>
-                  <h2 id="linkedin-activity-title" className="mt-3 font-editorial text-4xl text-blue-ink sm:text-6xl">LinkedIn activity.</h2>
-                </div>
-                <a href={personal.linkedin} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-full border border-blue-ink/15 bg-paper px-4 py-2 text-sm text-blue-ink transition hover:border-[#83B9D0]">
-                  Open profile <Briefcase size={15} aria-hidden="true" />
-                </a>
-              </header>
+              <ActivityProfileHeading
+                id="linkedin-activity-title"
+                platform="LinkedIn"
+                eyebrow="Professional network"
+                icon={<LinkedinIcon size={28} />}
+                profileUrl={personal.linkedin}
+                profileLabel="Open profile"
+                profilePlatform="LinkedIn"
+              />
               <div className="mt-6 grid gap-3 sm:grid-cols-3">
                 <div className="rounded-2xl border border-blue-line bg-paper p-5 shadow-sm"><p className="font-editorial text-2xl text-blue-ink sm:text-3xl">{personal.role}</p><p className="mt-2 text-xs uppercase tracking-wider text-blue-muted">Current focus</p></div>
                 <div className="rounded-2xl border border-blue-line bg-paper p-5 shadow-sm"><p className="font-editorial text-2xl text-blue-ink sm:text-3xl">{personal.location}</p><p className="mt-2 text-xs uppercase tracking-wider text-blue-muted">Location</p></div>
@@ -93,9 +113,9 @@ export default function ActivityProfiles({ children }: { children: ReactNode }) 
                   <h3 className="font-mono text-xs uppercase tracking-[0.16em] text-blue-muted">Profile</h3>
                   <p className="mt-3 text-lg font-semibold text-blue-ink">{personal.name}</p>
                   <p className="mt-1 text-sm text-blue-copy">{personal.subtitle}</p>
-                  <a href={personal.linkedin} target="_blank" rel="noopener noreferrer" className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-blue-accent hover:underline">
+                  <button type="button" onClick={() => openProfileViewer({ platform: "LinkedIn", url: personal.linkedin })} className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-blue-accent hover:underline">
                     View LinkedIn profile <span aria-hidden="true">↗</span>
-                  </a>
+                  </button>
                 </aside>
               </div>
             </div>

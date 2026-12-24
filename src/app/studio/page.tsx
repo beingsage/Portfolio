@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Studio from "@/components/studio/Studio";
+import StudioEntryGate from "@/components/studio/StudioEntryGate";
 import { isConfigured, isOwner } from "@/lib/owner";
 
 export const metadata: Metadata = {
@@ -9,5 +9,5 @@ export const metadata: Metadata = {
 
 export default async function StudioPage() {
   const authenticated = await isOwner().catch(() => false);
-  return <Studio authenticated={authenticated} configured={isConfigured()} />;
+  return <StudioEntryGate authenticated={authenticated} configured={isConfigured()} />;
 }

@@ -16,9 +16,11 @@ import SmoothScroll from "@/components/ui/SmoothScroll";
 import ImageProtection from "@/components/ui/ImageProtection";
 import Announcement from "@/components/ui/Announcement";
 import Bookmarks from "@/components/sections/Bookmarks";
-import ActivityMap from "@/components/sections/ActivityMap";
+import ProfileActivityMap from "@/components/sections/ProfileActivityMap";
 import PreviewWindow from "@/components/ui/PreviewWindow";
 import HeroMediaSlideshow from "@/components/sections/HeroMediaSlideshow";
+import HeroBackdrop from "@/components/sections/HeroBackdrop";
+import ProfileViewer from "@/components/ui/ProfileViewer";
 import BookingModal from "@/components/ui/BookingModal";
 import ContactModal from "@/components/ui/ContactModal";
 import MascotChat from "@/components/ui/MascotChat";
@@ -36,22 +38,25 @@ export default async function Home() {
       <ImageProtection />
       <PortfolioTerminal />
       <MascotChat />
+      <ProfileViewer />
       <Preloader><Announcement /></Preloader>
       <Navbar />
       <main className="relative bg-hero text-ink">
-        <div className="pointer-events-none fixed inset-0 z-0">
-          <HeroMediaSlideshow />
-        </div>
         <div className="relative w-full overflow-x-clip">
-          <Hero />
-          <BeyondTheCode />
+          <div className="hero-story">
+            <HeroBackdrop />
+            <Hero />
+            <BeyondTheCode />
+          </div>
           <AboutEducationSplit />
           <Projects />
           <Bookmarks />
           <ResumeDetails />
           <Experience />
-          <Skills />
-          <ActivityMap />
+          <Skills>
+            <HeroMediaSlideshow />
+          </Skills>
+          <ProfileActivityMap />
           <ActivityProfiles>
             <GitHub />
           </ActivityProfiles>

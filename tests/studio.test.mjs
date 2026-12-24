@@ -17,9 +17,13 @@ test("the work badge uses weekdays and 09:00 to 18:00 in India", () => {
 test("only approved announcement fields and destinations can be published", () => {
   assert.deepEqual(readAnnouncement({ ...welcome, extra: 123 }), welcome);
   for (const value of [null, {}, { message: "" }, { title: "   " }, { target: "toString" },
-    { target: "javascript:alert(1)" }, { message: "x".repeat(201) }]) {
+    { target: "javascript:alert(1)" }, { message: "x".repeat(201) },
+    { mediaUrl: "//external.example/image.png" }, { mediaUrl: "javascript:alert(1)" },
+    { mediaType: "iframe" }]) {
     assert.equal(readAnnouncement(value && Object.keys(value).length ? { ...welcome, ...value } : value), null);
   }
+  const legacy = { title: "Legacy", message: "Previously saved announcement", target: "gallery" };
+  assert.deepEqual(readAnnouncement(legacy), { ...legacy, mediaUrl: welcome.mediaUrl, mediaType: welcome.mediaType });
 });
 
 test("visitor report strips paths, credentials, query strings, IP literals and unlisted fields", () => {

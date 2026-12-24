@@ -1,8 +1,9 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { ArrowUpRight, Braces } from "lucide-react";
+import { Braces } from "lucide-react";
 import { usePortfolioContent } from "@/components/studio/PortfolioContentProvider";
+import ActivityProfileHeading from "@/components/sections/ActivityProfileHeading";
 
 type ActivityData = {
   username: string;
@@ -90,15 +91,15 @@ export default function LeetCodeActivity() {
   return (
     <section aria-labelledby="leetcode-activity-title" className="bg-ice px-4 py-10 sm:px-8 sm:py-14 lg:px-12">
       <div className="w-full">
-        <header className="flex flex-wrap items-end justify-between gap-5 border-b border-blue-ink/15 pb-6">
-          <div>
-            <p className="font-mono text-xs uppercase tracking-[0.18em] text-blue-muted">Problem solving · {data?.year ?? new Date().getFullYear()}</p>
-            <h2 id="leetcode-activity-title" className="mt-3 font-editorial text-4xl text-blue-ink sm:text-6xl">LeetCode activity.</h2>
-          </div>
-          <a href={personal.leetcode} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-full border border-blue-ink/15 bg-paper px-4 py-2 text-sm text-blue-ink transition hover:border-[#83B9D0]">
-            @{data?.username ?? "srisrisujal809070"} <ArrowUpRight size={14} aria-hidden="true" />
-          </a>
-        </header>
+        <ActivityProfileHeading
+          id="leetcode-activity-title"
+          platform="LeetCode"
+          eyebrow={`Problem solving · ${data?.year ?? new Date().getFullYear()}`}
+          icon={<Braces size={28} />}
+          profileUrl={personal.leetcode}
+          profileLabel={`@${data?.username ?? "srisrisujal809070"}`}
+          profilePlatform="LeetCode"
+        />
 
         {status === "loading" && <p className="mt-8 py-8 font-mono text-sm text-blue-muted">Loading public LeetCode activity…</p>}
         {status === "error" && <p className="mt-8 py-8 text-sm text-blue-muted">LeetCode activity is temporarily unavailable. The profile remains available from the link above.</p>}

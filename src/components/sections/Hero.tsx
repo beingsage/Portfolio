@@ -98,9 +98,8 @@ export default function Hero() {
       ref={heroRef}
       className="relative min-h-[640px] lg:min-h-[700px] xl:min-h-[740px] flex flex-col justify-between overflow-hidden bg-transparent"
     >
-
       {/* Main hero area */}
-      <div className="relative flex-1 w-full flex flex-col lg:flex-row items-center justify-between pt-24 lg:pt-0">
+      <div className="relative z-10 flex-1 w-full flex flex-col lg:flex-row items-center justify-between pt-24 lg:pt-0">
         {/* LEFT COLUMN: Hero content */}
         <div className="relative z-10 w-full lg:w-[52%] xl:w-[50%] flex flex-col justify-center px-6 sm:px-12 lg:pl-16 xl:pl-20 lg:pr-4 py-8 lg:py-14 shrink-0">
           

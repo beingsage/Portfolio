@@ -175,7 +175,7 @@ function SkillCapsule({ item }: { item: SkillItem }) {
   );
 }
 
-export default function Skills() {
+export default function Skills({ children }: { children?: React.ReactNode }) {
   const { skills, copy } = usePortfolioContent();
   const rows = buildRows(skills, copy.skillGroupLabels);
   const sectionRef = useRef<HTMLElement>(null);
@@ -288,6 +288,7 @@ export default function Skills() {
       id="skills"
       className="relative w-full h-auto min-h-screen py-20 md:py-24 bg-gradient-to-b from-surface via-card/60 to-surface overflow-hidden scroll-mt-24 flex flex-col justify-center"
     >
+      {children && <div className="pointer-events-none absolute inset-0 z-0 opacity-25" aria-hidden="true">{children}</div>}
       {/* ========================================================
           BOTANICAL ACCENTS: Subtle Sage Washes & Delicate Leaf Corner Art
           Pure vector, ultra-crisp, no heavy image files

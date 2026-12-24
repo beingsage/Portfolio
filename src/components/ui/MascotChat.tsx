@@ -6,12 +6,13 @@ import { AnimatePresence, motion } from "framer-motion";
 import { ArrowUpRight, LoaderCircle, Send, X } from "lucide-react";
 import { openContact } from "@/lib/contact-modal";
 import { usePortfolioContent } from "@/components/studio/PortfolioContentProvider";
+import { welcome as defaultAnnouncement, type Announcement } from "@/lib/announcement";
 
 type ChatMessage = { role: "user" | "assistant"; content: string };
 
 const welcome: ChatMessage = {
   role: "assistant",
-  content: "Hey! I’m Sujal’s AI guide. Ask me about his projects, experience, education, or skills.",
+  content: "Hey! I’m Karma, Sujal’s official AI proctor. Ask me about his projects, experience, education, or skills.",
 };
 
 const suggestions = [
@@ -22,6 +23,7 @@ const suggestions = [
 
 export default function MascotChat() {
   const { media } = usePortfolioContent();
+  const [announcement, setAnnouncement] = useState<Announcement>(defaultAnnouncement);
   const [open, setOpen] = useState(false);
   const [messages, setMessages] = useState<ChatMessage[]>([welcome]);
   const [draft, setDraft] = useState("");
@@ -29,6 +31,19 @@ export default function MascotChat() {
   const [error, setError] = useState("");
   const inputRef = useRef<HTMLInputElement>(null);
   const bottomRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const controller = new AbortController();
+    fetch("/api/announcement", { signal: controller.signal })
+      .then(async (response) => {
+        if (!response.ok) throw new Error(`Announcement request failed: ${response.status}`);
+        setAnnouncement(await response.json() as Announcement);
+      })
+      .catch((requestError: unknown) => {
+        if (!controller.signal.aborted) console.error("Unable to load the announcement preview.", requestError);
+      });
+    return () => controller.abort();
+  }, []);
 
   useEffect(() => {
     if (!open) return;
@@ -76,7 +91,7 @@ export default function MascotChat() {
       <AnimatePresence>
         {open && (
           <motion.aside
-            aria-label="Sujal's AI mascot chat"
+            aria-label="Karma, Sujal's official AI proctor chat"
             initial={{ opacity: 0, y: 16, scale: 0.97 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 12, scale: 0.97 }}
@@ -85,7 +100,7 @@ export default function MascotChat() {
           >
             <header className="flex shrink-0 items-center gap-3 border-b border-line bg-surface px-4 py-3.5">
               <span className="relative grid size-11 shrink-0 place-items-center overflow-hidden rounded-full border border-line bg-card shadow-sm"><Image src={media.mascotImage} alt="" fill sizes="44px" className="object-contain object-center p-0.5" /></span>
-              <div className="min-w-0 flex-1"><p className="truncate text-sm font-semibold text-heading">Sujal&apos;s AI guide</p><p className="mt-0.5 flex items-center gap-1.5 text-[11px] text-muted"><span className="size-1.5 rounded-full bg-emerald-500" />Ask about work and projects</p></div>
+              <div className="min-w-0 flex-1"><p className="truncate text-sm font-semibold text-heading">Karma</p><p className="mt-0.5 flex items-center gap-1.5 text-[11px] text-muted"><span className="size-1.5 rounded-full bg-emerald-500" />Sujal&apos;s official AI proctor</p></div>
               <button type="button" onClick={() => setOpen(false)} aria-label="Close AI chat" className="rounded-full p-2 text-muted transition hover:bg-paper hover:text-ink"><X size={17} /></button>
             </header>
 
@@ -102,7 +117,7 @@ export default function MascotChat() {
             </div>
 
             <form onSubmit={submit} className="flex shrink-0 items-center gap-2 border-t border-line bg-paper p-3">
-              <label htmlFor="mascot-chat-input" className="sr-only">Ask Sujal&apos;s AI guide</label>
+              <label htmlFor="mascot-chat-input" className="sr-only">Ask Karma</label>
               <input ref={inputRef} id="mascot-chat-input" value={draft} onChange={(event) => setDraft(event.target.value)} maxLength={900} placeholder="Ask a question…" className="min-w-0 flex-1 rounded-full border border-line bg-surface px-4 py-2.5 text-sm text-ink outline-none transition placeholder:text-muted focus:border-accent" />
               <button type="submit" disabled={!draft.trim() || sending} aria-label="Send message" className="grid size-10 shrink-0 place-items-center rounded-full bg-ink text-paper transition hover:opacity-80 disabled:cursor-default disabled:opacity-40"><Send size={16} /></button>
             </form>
@@ -110,17 +125,36 @@ export default function MascotChat() {
         )}
       </AnimatePresence>
 
-      <motion.button
-        type="button"
-        onClick={() => setOpen((value) => !value)}
-        whileHover={{ y: -3, scale: 1.04 }} whileTap={{ scale: 0.96 }}
-        aria-label={open ? "Close Sujal's AI mascot chat" : "Chat with Sujal's AI mascot"}
-        aria-expanded={open}
-        className="fixed bottom-4 left-4 z-[120] flex items-center gap-2.5 rounded-full border border-line bg-paper/95 py-1.5 pl-1.5 pr-4 text-ink shadow-xl backdrop-blur-md transition hover:border-accent sm:bottom-6 sm:left-6"
-      >
-        <span className="relative grid size-11 place-items-center overflow-hidden rounded-full bg-surface"><Image src={media.mascotImage} alt="" fill sizes="44px" className="object-contain object-center p-0.5" /></span>
-        <span className="text-left"><span className="block text-xs font-semibold">AI guide</span><span className="mt-0.5 block text-[10px] text-muted">Ask about Sujal</span></span>
-      </motion.button>
+      <div className="group fixed bottom-4 left-4 z-[120] sm:bottom-6 sm:left-6">
+        {!open && (
+          <div
+            id="karma-chat-preview"
+            role="tooltip"
+            className="pointer-events-none absolute bottom-full left-0 mb-3 w-64 translate-y-2 rounded-2xl border border-line bg-paper p-4 text-ink opacity-0 shadow-xl transition duration-200 group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:translate-y-0 group-focus-within:opacity-100"
+          >
+            <p className="text-xs font-semibold">Karma · Sujal&apos;s Official AI Proctor</p>
+            <p className="mt-1 text-xs font-medium leading-5 text-ink">{announcement.title}</p>
+            <p className="mt-1 line-clamp-3 text-xs leading-5 text-muted">{announcement.message}</p>
+            <p className="mt-2 text-[10px] font-semibold text-accent">Click Karma to open the AI chat.</p>
+          </div>
+        )}
+        <motion.button
+          type="button"
+          onClick={() => setOpen((value) => !value)}
+          whileHover={{ y: -3, scale: 1.04 }}
+          whileTap={{ scale: 0.96 }}
+          id="karma-chat-button"
+          aria-label={open ? "Close Karma chat" : "Chat with Karma, Sujal's official AI proctor"}
+          aria-describedby={open ? undefined : "karma-chat-preview"}
+          aria-expanded={open}
+          className="relative grid size-14 place-items-center rounded-full border border-line bg-paper/95 p-1 text-ink shadow-xl backdrop-blur-md transition hover:border-accent"
+        >
+          <span className="relative grid size-full place-items-center overflow-hidden rounded-full bg-surface">
+            <Image src={media.mascotImage} alt="" fill sizes="52px" className="object-contain object-center p-0.5" />
+          </span>
+          <span className="absolute right-0 top-0 size-3 rounded-full border-2 border-paper bg-emerald-500" />
+        </motion.button>
+      </div>
     </>
   );
 }

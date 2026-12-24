@@ -10,6 +10,7 @@ import { Star, GitFork, ExternalLink, Copy, Check, Clock } from "lucide-react";
 import { GithubIcon } from "@/components/ui/GithubIcon";
 import WavingOctocat from "@/components/ui/WavingOctocat";
 import GitHubContributionCalendar from "@/components/ui/GitHubContributionCalendar";
+import { openProfileViewer } from "@/lib/profile-viewer";
 
 /**
  * =========================================================================
@@ -350,17 +351,16 @@ export default function GitHubActivity() {
           </div>
 
           {/* Minimal Scandinavian Action Button */}
-          <motion.a
-            href={personal.github}
-            target="_blank"
-            rel="noopener noreferrer"
+          <motion.button
+            type="button"
+            onClick={() => openProfileViewer({ platform: "GitHub", url: personal.github || `https://github.com/${encodeURIComponent(personal.githubUsername)}` })}
             whileHover={{ scale: 1.03, y: -2 }}
             whileTap={{ scale: 0.98 }}
             className="gh-profile-btn flex items-center gap-2.5 px-6 py-3 rounded-full bg-[#172B3A] text-white text-sm font-medium hover:bg-[#12222E] hover:border-[#83B9D0] border border-blue-ink/30 transition-all cursor-pointer shadow-[0_4px_16px_rgba(23,43,58,0.18)] hover:shadow-[0_8px_24px_rgba(131,185,208,0.3)] self-start md:self-auto"
           >
             <GithubIcon size={16} className="text-[#B9DCEB]" /> @{personal.githubUsername}
             <ExternalLink size={13} className="text-[#83B9D0]" />
-          </motion.a>
+          </motion.button>
         </div>
 
         {/* ========================================================

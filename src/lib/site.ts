@@ -13,7 +13,7 @@ export const DESCRIPTION =
 
 export const SOCIAL_LINKS = {
   github: "https://github.com/beingsage",
-  linkedin: process.env.NEXT_PUBLIC_LINKEDIN_URL || "",
+  linkedin: process.env.NEXT_PUBLIC_LINKEDIN_URL || "https://www.linkedin.com/in/micharl-sem-843a79274/",
   instagram: "",
   huggingface: "",
   peerlist: "",

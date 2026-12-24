@@ -31,8 +31,8 @@ function applyPalette(palette: PaletteId) {
 
 export default function ThemeToggle() {
   const [open, setOpen] = useState(false);
-  const [mode, setMode] = useState<"light" | "dark">("light");
-  const [palette, setPalette] = useState<PaletteId>("ocean");
+  const [mode, setMode] = useState<"light" | "dark">("dark");
+  const [palette, setPalette] = useState<PaletteId>("rose");
   const [track, setTrack] = useState<SoundtrackId>("tide");
   const [playing, setPlaying] = useState(false);
   const audio = useRef<AudioContext | null>(null);

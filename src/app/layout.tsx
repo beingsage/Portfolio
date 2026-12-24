@@ -121,11 +121,12 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" suppressHydrationWarning className={`${geist.variable} ${geistMono.variable} ${instrumentSerif.variable} ${dmSerif.variable} ${anton.variable} ${caveat.variable} ${cinzelDecorative.variable}`}>
+    <html lang="en" data-theme="dark" data-palette="rose" suppressHydrationWarning className={`${geist.variable} ${geistMono.variable} ${instrumentSerif.variable} ${dmSerif.variable} ${anton.variable} ${caveat.variable} ${cinzelDecorative.variable}`}>
       <head>
         <script dangerouslySetInnerHTML={{ __html: `
           (() => {
             let theme = 'dark';
+            document.documentElement.dataset.palette = 'rose';
             try {
               const saved = localStorage.getItem('portfolio-theme-v2');
               if (saved === 'dark' || saved === 'light') theme = saved;
@@ -136,7 +137,7 @@ export default function RootLayout({
               if (palette === 'sage' || palette === 'ocean' || palette === 'rose' || palette === 'amber') {
                 document.documentElement.dataset.palette = palette;
               } else {
-                document.documentElement.dataset.palette = 'ocean';
+                document.documentElement.dataset.palette = 'rose';
               }
             } catch {}
           })();

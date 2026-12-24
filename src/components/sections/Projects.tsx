@@ -12,7 +12,6 @@ import { usePortfolioContent } from "@/components/studio/PortfolioContentProvide
 import ProjectGallery, { type ProjectsPayload } from "@/components/sections/ProjectGallery";
 import ProjectInfrastructure, { useProjectHealth } from "./ProjectInfrastructure";
 import {
-  ArrowUpRight,
   ArrowDown,
   Pin,
   TrendingUp,
@@ -44,7 +43,43 @@ interface ProjectShowcase {
   accentBadgeColor: string;
   period: string;
   image?: string;
+  defaultPreviewImage?: string;
   demoVideo?: string;
+}
+
+const DEFAULT_PROJECT_PREVIEW = "/media/stock-purchase-preview.gif";
+
+function ProjectActions({ project, compact = false }: { project: ProjectShowcase; compact?: boolean }) {
+  const linkStyle = compact ? "px-2 py-1.5 text-[10px]" : "px-3 py-2 text-[11px] sm:px-3.5 sm:text-xs";
+
+  return (
+    <div className="flex flex-wrap items-center gap-1.5">
+      {project.liveUrl && (
+        <a
+          href={project.liveUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className={`inline-flex items-center gap-1.5 rounded-full border border-ink/15 bg-paper/95 font-semibold text-ink shadow-sm backdrop-blur-md transition hover:border-accent hover:bg-accent-soft ${linkStyle}`}
+          title={`Visit ${project.title}`}
+        >
+          <ExternalLink size={12} aria-hidden="true" />
+          {compact ? "Live" : "Live site"}
+        </a>
+      )}
+      {project.githubUrl && (
+        <a
+          href={project.githubUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className={`inline-flex items-center gap-1.5 rounded-full border border-ink/15 bg-paper/95 font-semibold text-ink shadow-sm backdrop-blur-md transition hover:border-accent hover:bg-accent-soft ${linkStyle}`}
+          title={`View ${project.title} source on GitHub`}
+        >
+          <GithubIcon size={12} />
+          {compact ? "Code" : "View code"}
+        </a>
+      )}
+    </div>
+  );
 }
 
 function buildProjectShowcases(portfolioProjects: ReturnType<typeof usePortfolioContent>["projects"]): ProjectShowcase[] {
@@ -68,6 +103,7 @@ function buildProjectShowcases(portfolioProjects: ReturnType<typeof usePortfolio
   accentBadgeColor: "#87977A",
   period: project.period,
   image: project.image,
+  defaultPreviewImage: DEFAULT_PROJECT_PREVIEW,
   demoVideo: project.demoVideo,
   }));
 }
@@ -89,6 +125,7 @@ export default function Projects() {
   const [galleryActive, setGalleryActive] = useState(false);
   const [featuredHeight, setFeaturedHeight] = useState(0);
   const [stageHeight, setStageHeight] = useState(0);
+  const [previewErrors, setPreviewErrors] = useState<Record<number, boolean>>({});
 
   useEffect(() => {
     let frame = 0;
@@ -341,13 +378,18 @@ export default function Projects() {
               id={`project-showcase-${project.id}`}
               className={`deck-card-wrapper w-full ${galleryActive ? "relative mb-2" : "relative mb-10 sm:mb-14 lg:sticky"}`}
               style={{
-                "--deck-top": `${90 + index * 22}px`,
-                top: galleryActive ? undefined : `calc(75px + ${index * 22}px)`,
+                "--deck-top": `${88 + index * 58}px`,
+                top: galleryActive ? undefined : `calc(88px + ${index * 58}px)`,
                 zIndex: 10 + index,
               } as React.CSSProperties}
             >
               {/* Outer Card Shell with Framer Nuance Styling */}
               <motion.div layout className={`relative w-full bg-paper border border-ink/10 overflow-hidden transition-all duration-500 ${galleryActive ? "rounded-2xl p-2 shadow-md" : "rounded-[28px] sm:rounded-[36px] lg:rounded-[44px] shadow-[0_25px_60px_-15px_rgba(38,53,42,0.12),0_2px_8px_rgba(0,0,0,0.04)] p-6 sm:p-8 lg:p-10 xl:p-12 hover:shadow-[0_30px_70px_-15px_rgba(38,53,42,0.18)]"}`}>
+                {!galleryActive && (
+                  <div className="absolute right-3 top-3 z-20 sm:right-4 sm:top-4">
+                    <ProjectActions project={project} />
+                  </div>
+                )}
                 <div className={galleryActive ? "hidden" : "grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-stretch"}>
                   
                   {/* ==================== LEFT COLUMN: Project Details ==================== */}
@@ -481,34 +523,6 @@ export default function Projects() {
                         ))}
                       </div>
 
-                      {/* Action Links */}
-                      <div className="flex items-center gap-2.5 flex-wrap">
-                        {project.liveUrl && (
-                          <a
-                            href={project.liveUrl}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="group inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-[#26352A] hover:bg-[#1E2820] text-white text-xs font-semibold transition-all shadow-sm hover:scale-[1.03] cursor-pointer"
-                            title="Visit Live Application"
-                          >
-                            <ExternalLink size={13} className="text-[#DCE8D3] transition-transform duration-200 group-hover:scale-110" />
-                            <span>Live Demo</span>
-                            <ArrowUpRight size={13} className="text-white/60 group-hover:text-white transition-colors" />
-                          </a>
-                        )}
-
-                        {project.githubUrl && <a
-                          href={project.githubUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="group inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-card hover:bg-mint text-ink text-xs font-semibold transition-all shadow-sm hover:scale-[1.03] cursor-pointer border border-[#87977A]/30"
-                          title="View Source on GitHub"
-                        >
-                          <GithubIcon size={14} className="text-ink transition-transform duration-200 group-hover:scale-110" />
-                          <span>View Code</span>
-                          <ArrowUpRight size={13} className="text-ink/60 group-hover:text-ink transition-colors" />
-                        </a>}
-                      </div>
                     </div>
                   </div>
 
@@ -521,27 +535,65 @@ export default function Projects() {
                           Project {project.categoryNumber} / {project.categoryBadge}
                         </p>
                         {project.demoVideo ? (
-                          <>
-                            <video
-                              className="min-h-0 flex-1 rounded-xl border border-white/15 bg-black object-contain"
-                              controls
-                              playsInline
-                              preload="metadata"
-                              poster={project.image}
-                              aria-label={`${project.title} concept motion preview`}
-                            >
-                              <source src={project.demoVideo} type="video/mp4" />
-                              Your browser does not support embedded video.
-                            </video>
-                            <p className="text-[10px] font-mono uppercase tracking-wider text-white/55">
-                              Concept motion preview · placeholder
-                            </p>
-                          </>
-                        ) : project.image ? (
+                          <div
+                            className="group relative min-h-0 flex-1 overflow-hidden rounded-xl border border-white/15 bg-black"
+                            role="group"
+                            aria-label={`${project.title} preview; hover to play`}
+                            onPointerEnter={(event) => {
+                              if (event.pointerType === "touch" || previewErrors[project.id]) return;
+                              const video = event.currentTarget.querySelector("video");
+                              if (video) {
+                                void video.play().catch((error: unknown) => {
+                                  if (error instanceof Error && error.name === "AbortError") return;
+                                  console.error(`Unable to play the ${project.title} preview.`, error);
+                                  setPreviewErrors((current) => ({ ...current, [project.id]: true }));
+                                });
+                              }
+                            }}
+                            onPointerLeave={(event) => {
+                              const video = event.currentTarget.querySelector("video");
+                              if (!video) return;
+                              video.pause();
+                              video.currentTime = 0;
+                            }}
+                          >
+                            {(project.defaultPreviewImage || project.image) && (
+                              <Image
+                                src={project.defaultPreviewImage || project.image!}
+                                alt="Stock purchase animation used as the default project preview"
+                                fill
+                                sizes="(max-width: 1024px) 90vw, 55vw"
+                                className={`object-cover object-center transition-opacity duration-300 ${previewErrors[project.id] ? "" : "group-hover:opacity-0"}`}
+                              />
+                            )}
+                            {!previewErrors[project.id] && (
+                              <video
+                                className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+                                muted
+                                loop
+                                playsInline
+                                controls={false}
+                                disablePictureInPicture
+                                controlsList="nodownload nofullscreen noremoteplayback"
+                                preload="none"
+                                poster={project.image}
+                                aria-hidden="true"
+                                tabIndex={-1}
+                                onError={() => setPreviewErrors((current) => ({ ...current, [project.id]: true }))}
+                              >
+                                <source src={project.demoVideo} type="video/mp4" />
+                              </video>
+                            )}
+                            <span className="pointer-events-none absolute bottom-3 right-3 rounded-full border border-white/20 bg-black/65 px-3 py-1.5 font-mono text-[9px] uppercase tracking-wider text-white/85 opacity-0 backdrop-blur-sm transition-opacity group-hover:opacity-100">
+                              Hover to play
+                            </span>
+                            {previewErrors[project.id] && <span className="absolute bottom-3 right-3 rounded-full bg-black/70 px-3 py-1.5 font-mono text-[9px] uppercase tracking-wider text-white">Preview unavailable</span>}
+                          </div>
+                        ) : project.defaultPreviewImage || project.image ? (
                           <div className="relative min-h-0 flex-1 overflow-hidden rounded-xl border border-white/15">
                             <Image
-                              src={project.image}
-                              alt={`${project.title} project preview`}
+                              src={project.defaultPreviewImage || project.image!}
+                              alt="Stock purchase animation used as the default project preview"
                               fill
                               sizes="(max-width: 1024px) 90vw, 55vw"
                               className="object-cover object-center"
@@ -583,16 +635,16 @@ export default function Projects() {
                   </div>
 
                 </div>
-                <div className={galleryActive ? "flex h-[72px] items-center gap-3 px-2" : "hidden"}>
+                <div className={galleryActive ? "flex min-h-[72px] flex-wrap items-center gap-3 px-2 py-2" : "hidden"}>
                   <span className="relative h-12 w-[68px] shrink-0 overflow-hidden rounded-xl bg-surface-card">
-                    {project.image && <Image src={project.image} alt="" fill sizes="68px" className="object-cover object-center" />}
+                    {(project.defaultPreviewImage || project.image) && <Image src={project.defaultPreviewImage || project.image!} alt="" fill sizes="68px" className="object-cover object-center" />}
                   </span>
                   <span className="min-w-0 flex-1">
                     <span className="block font-mono text-[9px] uppercase tracking-[0.15em] text-muted">{project.categoryNumber} · Pinned</span>
                     <span className="mt-0.5 block truncate text-sm font-semibold text-ink">{project.title}</span>
                     <span className="block truncate text-[10px] text-copy">{project.tag}</span>
                   </span>
-                  <ArrowUpRight size={14} className="mr-2 shrink-0 text-muted" aria-hidden="true" />
+                  <ProjectActions project={project} compact />
                 </div>
               </motion.div>
             </motion.div>

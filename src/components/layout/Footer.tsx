@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import VisitPreferences from "@/components/ui/VisitPreferences";
 import dynamic from "next/dynamic";
 import { motion } from "framer-motion";
@@ -274,7 +273,6 @@ export default function Footer() {
 
         <div className="mb-6 flex flex-wrap items-start justify-between gap-4">
           <VisitPreferences />
-          <Link href="/studio" prefetch={false} className="text-sm font-medium hover:underline">Owner studio</Link>
         </div>
 
         {/* Divider with subtle cyan border */}

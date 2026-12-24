@@ -1,8 +1,9 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
-import { ArrowUpRight, BookOpen, Play, RefreshCw } from "lucide-react";
+import { ArrowUpRight, BookOpen, Clapperboard, Hash, Play, RefreshCw } from "lucide-react";
 import { openPreview, type PreviewItem } from "@/lib/preview";
+import ActivityProfileHeading from "@/components/sections/ActivityProfileHeading";
 
 type Source = "blogs" | "videos";
 type GalleryItem = PreviewItem & { id: string; tags?: string[] };
@@ -35,22 +36,21 @@ export default function MediaGallery({ source }: { source: Source }) {
   useEffect(() => load(), [load]);
 
   const isVideo = source === "videos";
-  const title = isVideo ? "Videos from @bitsage_yt." : "Writing on Hashnode.";
   const profileUrl = data?.profileUrl ?? (isVideo ? "https://www.youtube.com/@bitsage_yt" : "https://hashnode.com/@sujal-beingsage");
 
   return (
     <section aria-labelledby={`${source}-gallery-title`} className="bg-ice px-4 py-9 sm:px-8 sm:py-12 lg:px-12">
       <div className="w-full">
-        <header className="flex flex-wrap items-end justify-between gap-5 border-b border-blue-line pb-6">
-          <div>
-            <p className="font-mono text-xs uppercase tracking-[0.18em] text-blue-muted">{isVideo ? "YouTube channel · @bitsage_yt" : "Public writing · Hashnode"}</p>
-            <h2 id={`${source}-gallery-title`} className="mt-3 font-editorial text-4xl text-blue-ink sm:text-6xl">{title}</h2>
-            <p className="mt-3 max-w-2xl text-sm leading-6 text-blue-copy">{isVideo ? "Recent videos from the channel, with an inline watch preview." : "Published articles appear here automatically, with a readable preview window."}</p>
-          </div>
-          <a href={profileUrl} target="_blank" rel="noopener noreferrer" className="inline-flex shrink-0 items-center gap-2 rounded-full border border-blue-line bg-paper px-4 py-2.5 text-sm font-semibold text-blue-ink transition hover:border-blue-accent">
-            {isVideo ? "Open channel" : "Open Hashnode"} <ArrowUpRight size={15} aria-hidden="true" />
-          </a>
-        </header>
+        <ActivityProfileHeading
+          id={`${source}-gallery-title`}
+          platform={isVideo ? "YouTube" : "Hashnode"}
+          eyebrow={isVideo ? "YouTube channel · @bitsage_yt" : "Public writing · Hashnode"}
+          icon={isVideo ? <Clapperboard size={28} /> : <Hash size={28} />}
+          profileUrl={profileUrl}
+          profileLabel={isVideo ? "Open channel" : "Open Hashnode"}
+          profilePlatform={isVideo ? "YouTube" : "Hashnode"}
+          description={isVideo ? "Recent videos from the channel, with an inline watch preview." : "Published articles appear here automatically, with a readable preview window."}
+        />
 
         {loading ? (
           <div role="status" className="grid min-h-48 place-items-center text-sm text-muted">Loading {isVideo ? "videos" : "articles"}…</div>

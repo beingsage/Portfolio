@@ -290,7 +290,7 @@ export const defaultPortfolioContent = {
     ],
     aboutPortraitVideo: "/whatsapp-media/WhatsApp%20Video%202026-12-19%20at%202.05.35%20PM.mp4",
     aboutPortrait: "/images/sujal-portrait.jpg",
-    dashboardVideo: "/whatsapp-media/WhatsApp%20Video%202026-12-19%20at%202.05.35%20PM.mp4",
+    dashboardVideo: "/media/spider-man.mp4",
     dashboardPortrait: "/images/sujal-portrait.jpg",
     profileImage: "/images/sujal-portrait.jpg",
     logo: "/madara-logo.jpg",

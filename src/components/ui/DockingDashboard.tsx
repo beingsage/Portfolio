@@ -1,84 +1,45 @@
 "use client";
 
-import { useCallback, useEffect, useRef } from "react";
+import { useEffect, useRef } from "react";
 import { motion } from "framer-motion";
-import { useGSAP, gsap, ScrollTrigger, isReducedMotion } from "@/lib/gsap";
+import { useGSAP, gsap, ScrollTrigger } from "@/lib/gsap";
 import {
   LayoutGrid,
   BarChart3,
   Clock,
-  Settings,
 } from "lucide-react";
 import Image from "next/image";
-import Link from "next/link";
 import { scrollToTarget } from "@/lib/motion";
 import DevPassCard from "@/components/ui/DevPassCard";
 import { usePortfolioContent } from "@/components/studio/PortfolioContentProvider";
 
 export default function DockingDashboard() {
   const { media, copy } = usePortfolioContent();
+  const dashboardVideoRef = useRef<HTMLVideoElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
   const dashboardBoardRef = useRef<HTMLDivElement>(null);
   const devPassRef = useRef<HTMLDivElement>(null);
   const devPassBerthRef = useRef<HTMLDivElement>(null);
-  const videoRef = useRef<HTMLVideoElement>(null);
-  const isAboutActiveRef = useRef(false);
-  const isBeyondVisibleRef = useRef(false);
-  const isManuallyPausedRef = useRef(false);
-
-  const syncBackgroundVideo = useCallback(() => {
-    const video = videoRef.current;
-    if (!video) return;
-
-    const shouldPlay =
-      isBeyondVisibleRef.current &&
-      !isAboutActiveRef.current &&
-      !isManuallyPausedRef.current &&
-      !isReducedMotion();
-
-    if (shouldPlay && video.paused) {
-      video.play().catch(() => {});
-    } else if (!shouldPlay && !video.paused) {
-      video.pause();
-    }
-  }, []);
-
-  const toggleBackgroundVideo = () => {
-    const video = videoRef.current;
-    if (!video || !isBeyondVisibleRef.current || isAboutActiveRef.current) return;
-
-    if (video.paused) {
-      isManuallyPausedRef.current = false;
-      video.play().catch(() => {});
-    } else {
-      isManuallyPausedRef.current = true;
-      video.pause();
-    }
-  };
 
   useEffect(() => {
-    const container = containerRef.current;
-    const video = videoRef.current;
-    if (!container || !video) return;
-    const beyondSection = document.getElementById("beyond-the-code") ?? container;
-
-    // Start the clip when the Beyond the Code section enters, and pause after it leaves.
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        isBeyondVisibleRef.current = Boolean(entry?.isIntersecting);
-        syncBackgroundVideo();
-      },
-      { threshold: 0.05 }
-    );
-
-    observer.observe(beyondSection);
+    const video = dashboardVideoRef.current;
+    if (!video || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const section = containerRef.current;
+    if (!section) return;
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry?.isIntersecting) void video.play().catch(() => {});
+      else video.pause();
+    }, { threshold: 0.05 });
+    observer.observe(section);
     return () => {
       observer.disconnect();
-      isBeyondVisibleRef.current = false;
       video.pause();
     };
-  }, [syncBackgroundVideo]);
+  }, []);
 
+  const dashboardVideo = media.dashboardVideo?.includes("about-bg.mp4")
+    ? "/media/spider-man.mp4"
+    : media.dashboardVideo || "/media/spider-man.mp4";
   useGSAP(() => {
     // Function to calculate exact coordinates for DevPass in container space
     const getCoordinates = () => {
@@ -134,29 +95,7 @@ export default function DockingDashboard() {
     };
 
     const heroEl = document.getElementById("home");
-    const aboutEl = document.getElementById("about");
     const mm = gsap.matchMedia();
-    if (aboutEl) {
-      isAboutActiveRef.current =
-        aboutEl.getBoundingClientRect().top <= window.innerHeight * 0.85;
-
-      ScrollTrigger.create({
-        trigger: aboutEl,
-        start: "top 85%",
-        onEnter: () => {
-          isAboutActiveRef.current = true;
-          syncBackgroundVideo();
-        },
-        onEnterBack: () => {
-          isAboutActiveRef.current = true;
-          syncBackgroundVideo();
-        },
-        onLeaveBack: () => {
-          isAboutActiveRef.current = false;
-          syncBackgroundVideo();
-        },
-      });
-    }
 
     // Keep the pass in its berth when it would cover the meeting button.
     mm.add("(max-width: 1023px), (prefers-reduced-motion: reduce)", () => {
@@ -239,9 +178,8 @@ export default function DockingDashboard() {
     return () => {
       clearTimeout(timer);
       mm.revert();
-      videoRef.current?.pause();
     };
-  }, { dependencies: [syncBackgroundVideo], revertOnUpdate: true });
+  });
 
   return (
     <div
@@ -253,57 +191,38 @@ export default function DockingDashboard() {
         {/* Outer Dashboard Shell with Live Video Background */}
         <div
           ref={dashboardBoardRef}
-          className="relative rounded-[24px] sm:rounded-[32px] border border-white/20 makro-dashboard-shadow p-3 sm:p-6 lg:p-7 flex gap-4 sm:gap-6 overflow-visible bg-black text-white min-h-[520px] sm:min-h-[560px]"
+          className="relative rounded-[24px] sm:rounded-[32px] border border-white/20 makro-dashboard-shadow p-3 sm:p-6 lg:p-7 flex gap-4 sm:gap-6 overflow-visible bg-black/35 text-white min-h-[520px] sm:min-h-[560px]"
           style={{
             transformOrigin: "center top",
           }}
         >
-          {/* Ambient Diffused Atmosphere Shadow (Makro-style depth behind dashboard) */}
-          <div
-            className="absolute -inset-3 sm:-inset-6 rounded-[32px] sm:rounded-[44px] bg-[#363647]/35 blur-2xl sm:blur-3xl -z-10 pointer-events-none transform-gpu"
-            aria-hidden="true"
-          />
-
-          {/* FULL-DASHBOARD BACKGROUND VIDEO (Clipped strictly to shell corners) */}
-          <div
-            className="absolute inset-0 w-full h-full rounded-[24px] sm:rounded-[32px] overflow-hidden flex items-center justify-center pointer-events-auto cursor-pointer"
-            role="button"
-            tabIndex={0}
-            aria-label="Play or pause the dashboard background video"
-            onClick={toggleBackgroundVideo}
-            onKeyDown={(event) => {
-              if (event.key === "Enter" || event.key === " ") {
-                event.preventDefault();
-                toggleBackgroundVideo();
-              }
-            }}
-            onContextMenu={(e) => e.preventDefault()}
-            style={{ containerType: "size" } as React.CSSProperties}
-          >
+          <div className="pointer-events-none absolute inset-0 z-0 overflow-hidden rounded-[24px] sm:rounded-[32px]" style={{ containerType: "size" }} aria-hidden="true">
             <video
-              ref={videoRef}
-              src={media.dashboardVideo}
-              autoPlay
+              ref={dashboardVideoRef}
               loop
               muted
               playsInline
-              preload="none"
-              controls={false}
-              disablePictureInPicture
-              controlsList="nodownload nofullscreen noremoteplayback"
-              onContextMenu={(e) => e.preventDefault()}
+              preload="metadata"
+              poster="/media/spider-man-poster.jpg"
+              className="pointer-events-none absolute left-1/2 top-1/2 opacity-[0.65]"
+              tabIndex={-1}
               style={{
-                position: "absolute",
-                top: "50%",
-                left: "50%",
                 width: "max(100cqh, 56.25cqw)",
                 height: "max(100cqw, 177.78cqh)",
                 transform: "translate(-50%, -50%) rotate(270deg)",
                 objectFit: "cover",
               }}
-              className="pointer-events-none"
-            />
+            >
+              <source src={dashboardVideo} type="video/mp4" />
+            </video>
+            <div className="absolute inset-0 bg-gradient-to-tr from-[#0a1018]/55 via-[#0b1220]/20 to-[#0a1018]/45" />
           </div>
+
+          {/* Ambient Diffused Atmosphere Shadow (Makro-style depth behind dashboard) */}
+          <div
+            className="absolute -inset-3 sm:-inset-6 rounded-[32px] sm:rounded-[44px] bg-[#363647]/35 blur-2xl sm:blur-3xl -z-10 pointer-events-none transform-gpu"
+            aria-hidden="true"
+          />
 
           {/* LEFT SIDEBAR: Frosted Glass Tool Strip */}
           <aside className="relative z-10 w-12 sm:w-14 flex flex-col justify-between items-center py-2 sm:py-3 shrink-0">
@@ -342,14 +261,6 @@ export default function DockingDashboard() {
                 >
                   <Clock className="w-4 h-4" />
                 </button>
-                <Link
-                  href="/studio" prefetch={false}
-                  className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl text-white/70 hover:text-white hover:bg-white/10 flex items-center justify-center transition-colors"
-                  title="Owner studio"
-                  aria-label="Owner studio"
-                >
-                  <Settings className="w-4 h-4" />
-                </Link>
               </div>
             </div>
 
@@ -388,7 +299,7 @@ export default function DockingDashboard() {
 
               <div className="flex items-center gap-2 rounded-full border border-white/20 bg-black/40 px-3.5 py-1.5 text-xs font-medium text-white backdrop-blur-md shadow-lg">
                 <span className="h-2 w-2 rounded-full bg-[#d9ff5c]" />
-                Resume portrait · muted film
+                Spider-Man · muted film
               </div>
             </div>
 

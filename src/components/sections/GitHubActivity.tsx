@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { ArrowUpRight, Star } from "lucide-react";
 import { GithubIcon } from "@/components/ui/GithubIcon";
 import { usePortfolioContent } from "@/components/studio/PortfolioContentProvider";
+import { openProfileViewer } from "@/lib/profile-viewer";
 
 type Profile = { public_repos: number; followers: number; html_url: string };
 type Repository = { id: number; name: string; description: string | null; html_url: string; stargazers_count: number; language: string | null; updated_at: string };
@@ -53,7 +54,7 @@ export default function GitHubActivity() {
             <p className="font-mono text-xs uppercase tracking-[0.18em] text-[#647887]">Open source</p>
             <h2 className="mt-3 font-editorial text-4xl text-[#172B3A] sm:text-6xl">GitHub activity.</h2>
           </div>
-          {profile && <a href={profile.html_url} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-full border border-[#172B3A]/15 bg-white px-4 py-2 text-sm text-[#172B3A] hover:border-[#83B9D0]">View profile <ArrowUpRight size={15} /></a>}
+          {username && <button type="button" onClick={() => openProfileViewer({ platform: "GitHub", url: profile?.html_url ?? `https://github.com/${encodeURIComponent(username)}` })} className="inline-flex items-center gap-2 rounded-full border border-[#172B3A]/15 bg-white px-4 py-2 text-sm text-[#172B3A] hover:border-[#83B9D0]">View profile <ArrowUpRight size={15} /></button>}
         </div>
 
         {!username ? (
